@@ -16,6 +16,7 @@ class Home extends Component {
         super(props);
         this.apiPath = 'https://earthquake.usgs.gov/fdsnws/event/1/query';
         this.corsDomain = 'https://corsproxy.io';
+        this.apiKey = '1500d9f7';
         this.language = window?.localStorage?.getItem("language-used") || 'en';
         this.textUsed = TRANSLATION_MAPS.TEXT[this.language];
         this.eventTypes = this.mapEventTypes();
@@ -238,7 +239,7 @@ class Home extends Component {
             });
         } else {
             const results = this.apiPath + '?format=geojson&' + this.constructQueryString(payload) + '&limit=' + this.getQueryLimit();
-            axios.get(this.corsDomain + '/?' + encodeURIComponent(results))
+            axios.get(this.corsDomain + '/?key=' + this.apiKey + '&url=' + encodeURIComponent(results))
             .then((response) => {
                 if (response?.data?.features?.length) {
                     this.processResponse(response.data.features, filters);
